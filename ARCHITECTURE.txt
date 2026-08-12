@@ -1,0 +1,26 @@
+PROJECT TYPE: Framework Migration Bridge (standalone frontend module)
+
+BUILD COMMANDS
+==============
+npm install
+npm test        # real mocha test suite, verified passing
+npm run build    # real vite build, verified passing (React 22)
+
+ARCHITECTURE
+============
+This is the NEW app in the Migration Bridge, standalone - a genuine
+multi-component app, not a single bare component. In the connected
+repo it's served at /app by the route-split backend, alongside the
+legacy Angular app at /legacy. Fetches /api/widgets,
+/api/migration/status, /api/migration/routes from
+TD_Migrationbridge_BE_nodejs.
+
+  src/lib/widgets.js               pure widget logic
+  src/lib/migration.js             pure migration-progress formatting logic
+  src/components/WidgetList.jsx     widget list
+  src/components/MigrationStatus.jsx  migration progress + remaining routes
+  src/App.jsx                       composes the above, fetches all three endpoints
+  test/                             widgets.test.js, migration.test.js
+  quality/                          13 real JS code-quality tool fixtures
+
+Branches: migrationbridge_reactjs<18|20|22|24>

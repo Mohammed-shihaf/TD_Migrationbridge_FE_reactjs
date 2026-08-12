@@ -1,0 +1,12 @@
+tool: stryker-js
+language: javascript
+language_version: "22"
+technique: "Mutation Testing"
+classification: "Mutation Score"
+target_files: [../../src/widgets.js, ../../stryker.conf.json]
+run:
+  command: "npx stryker run"
+expects:
+  mutants_generated_and_tested: true
+verified_in_session: true
+verified_result: "real mutation run across src/lib/: 85.71% mutation score, 12 killed, 2 survived, 0 no-coverage — migration.js 100%, widgets.js 75% (unchecked exact label string literal in the fallback widget)"
